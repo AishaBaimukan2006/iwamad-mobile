@@ -1,5 +1,6 @@
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
+import ChatPanel from '../../src/components/ChatPanel';
 import HolidayNote from '../../src/components/HolidayNote';
 import { useEvents } from '../../src/hooks/useEvents';
 
@@ -43,13 +44,18 @@ export default function EventScreen() {
   }
 
   return (
-    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container}>
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={styles.container}
+    >
       <Stack.Screen options={{ title: event.title }} />
       <Text style={styles.title}>{event.title}</Text>
       <Text>Date: {event.date}</Text>
       <HolidayNote date={event.date} />
       <Text>Place: {event.place}</Text>
       <Text>Seats: {event.seats}</Text>
+      <ChatPanel eventId={event.id} eventTitle={event.title} />
     </ScrollView>
   );
 }
