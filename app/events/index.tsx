@@ -116,5 +116,3 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
 });
-
-const broken: number = 'text';
